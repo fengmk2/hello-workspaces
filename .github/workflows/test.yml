@@ -10,33 +10,36 @@ jobs:
   test:
     name: Test workspace PATH handling
     runs-on: ubuntu-latest
-    
+
     strategy:
       matrix:
         node-version: [22]
-        
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-      
+
     - name: Setup Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
-        
+
     - name: Install pnpm
       uses: pnpm/action-setup@v2
       with:
         version: latest
-        
+
     - name: Install yarn
       run: npm install -g yarn
-        
+
     - name: Install bun
       uses: oven-sh/setup-bun@v1
       with:
         bun-version: latest
-        
+
+    - name: Install utoo
+      run: npm install -g utoo
+
     - name: Verify package managers
       run: |
         echo "Node.js version: $(node --version)"
@@ -44,13 +47,14 @@ jobs:
         echo "yarn version: $(yarn --version)"
         echo "pnpm version: $(pnpm --version)"
         echo "bun version: $(bun --version)"
-        
+        echo "utoo version: $(ut --version)"
+
     - name: Make test script executable
       run: chmod +x test-all-examples.sh
-      
+
     - name: Run workspace PATH tests
       run: ./test-all-examples.sh
-      
+
     - name: Test individual examples
       run: |
         echo "Testing npm example in detail..."
@@ -59,17 +63,24 @@ jobs:
         npm run check-path
         npm run test-path-root
         cd ..
-        
+
         echo "Testing yarn example in detail..."
-        cd yarn-example  
+        cd yarn-example
         yarn install
         yarn run check-path
         yarn run test-path-root
         cd ..
-        
+
         echo "Testing pnpm example in detail..."
         cd pnpm-example
         pnpm install
         pnpm run check-path
         pnpm run test-path-root
+        cd ..
+
+        echo "Testing utoo example in detail..."
+        cd utoo-example
+        ut
+        ut check-path
+        ut test-path-root
         cd ..

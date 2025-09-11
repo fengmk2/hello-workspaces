@@ -17,6 +17,7 @@ This repository contains examples demonstrating how different workspace/monorepo
 - **[nx-example/](./nx-example/)** - Nx workspace configuration with PATH testing
 - **[turborepo-example/](./turborepo-example/)** - Turborepo configuration with PATH testing
 - **[lerna-example/](./lerna-example/)** - Lerna workspace configuration with PATH testing
+- **[utoo-example/](./utoo-example/)** - utoo workspace configuration with PATH testing
 
 ## PATH Handling Comparison
 
