@@ -1,0 +1,17 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "pipeline": {
+    "test-cross-env": {
+      "outputs": []
+    },
+    "check-path": {
+      "outputs": []
+    },
+    "check-root-bin": {
+      "outputs": []
+    },
+    "test-path-content": {
+      "outputs": []
+    }
+  }
+}

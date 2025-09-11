@@ -1,0 +1,16 @@
+{
+  "name": "lerna-workspace-example",
+  "version": "1.0.0",
+  "description": "Example demonstrating Lerna workspace PATH handling",
+  "private": true,
+  "scripts": {
+    "check-path": "echo \"Root PATH: $PATH\" && echo \"Root node_modules/.bin exists:\" && ls -la node_modules/.bin || echo \"No root node_modules/.bin\"",
+    "install-example-tool": "npm install cross-env --save-dev",
+    "test-path-root": "cross-env NODE_ENV=test echo \"cross-env works from root\"",
+    "test-path-packages": "lerna run test-cross-env"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "lerna": "^7.0.0"
+  }
+}
