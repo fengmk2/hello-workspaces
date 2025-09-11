@@ -1,5 +1,7 @@
 # hello-workspaces
 
+[![Test Workspace PATH Handling](https://github.com/fengmk2/hello-workspaces/actions/workflows/test.yml/badge.svg)](https://github.com/fengmk2/hello-workspaces/actions/workflows/test.yml)
+
 A demo repo to learn all workspaces by so many package managers, with a focus on PATH handling behavior across different workspace tools.
 
 ## Overview
