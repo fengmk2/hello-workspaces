@@ -8,6 +8,7 @@
   ],
   "scripts": {
     "check-path": "echo \"Root PATH: $PATH\" && echo \"Root node_modules/.bin exists:\" && ls -la node_modules/.bin || echo \"No root node_modules/.bin\"",
+    "check-path-packages": "bun run --filter='*' check-path",
     "install-example-tool": "bun add -d cross-env",
     "test-path-root": "cross-env NODE_ENV=test echo \"cross-env works from root\"",
     "test-path-packages": "bun run --filter='*' test-cross-env"
