@@ -5,14 +5,16 @@
   "private": true,
   "scripts": {
     "check-path": "echo \"Root PATH: $PATH\" && echo \"Root node_modules/.bin exists:\" && ls -la node_modules/.bin || echo \"No root node_modules/.bin\"",
+    "check-path-packages": "pnpm -r check-path",
     "install-example-tool": "pnpm add -w cross-env",
     "test-path-root": "cross-env NODE_ENV=test echo \"cross-env works from root\"",
-    "test-path-packages": "pnpm -r exec cross-env NODE_ENV=test echo \"cross-env from package: $npm_package_name\""
+    "test-path-packages": "pnpm -r test-cross-env"
   },
   "workspaces": [
     "packages/*"
   ],
   "devDependencies": {
     "cross-env": "^7.0.3"
-  }
+  },
+  "packageManager": "pnpm@10.15.1"
 }

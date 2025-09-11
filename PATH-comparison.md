@@ -25,17 +25,18 @@ npm run test-path-packages
 
 ### 2. yarn workspaces
 
-**PATH Behavior**: ✅ **Root node_modules/.bin IS added to PATH**
+**PATH Behavior**: ❌ **Root node_modules/.bin is NOT accessible in sub-packages**
 
-- Yarn workspaces include the root `node_modules/.bin` in PATH when executing package scripts
-- Root-level tools are accessible from all workspace packages
-- Command: `yarn workspace <package> run <script>` or `yarn workspaces run <script>`
+- Yarn workspaces (v4+) do not include the root `node_modules/.bin` in PATH when running scripts from within sub-packages
+- Root-level tools are only accessible when running via `yarn workspace <package> run <script>` from the root
+- Tools fail when running scripts directly from sub-package directories
+- Command: `yarn workspace <package> run <script>` (works from root) vs `yarn run <script>` (fails from sub-package)
 
 **Example**:
 ```bash
 cd yarn-example
 yarn install
-yarn workspaces run test-cross-env
+yarn run test-path-packages
 ```
 
 ### 3. pnpm workspaces
@@ -50,7 +51,7 @@ yarn workspaces run test-cross-env
 ```bash
 cd pnpm-example
 pnpm install
-pnpm -r exec cross-env NODE_ENV=test echo "Testing from $npm_package_name"
+pnpm run test-path-packages
 ```
 
 ### 4. bun workspaces
@@ -65,7 +66,7 @@ pnpm -r exec cross-env NODE_ENV=test echo "Testing from $npm_package_name"
 ```bash
 cd bun-example
 bun install
-bun run --filter='*' test-cross-env
+bun run test-path-packages
 ```
 
 ### 5. Nx
@@ -118,7 +119,7 @@ lerna run test-cross-env
 | Tool | Root node_modules/.bin in PATH | Notes |
 |------|--------------------------------|-------|
 | npm workspaces | ✅ Yes | Native workspace support |
-| yarn workspaces | ✅ Yes | Native workspace support |
+| yarn workspaces | ❌ No (in sub-packages) | Only works when run from root directory |
 | pnpm workspaces | ✅ Yes | Native workspace support |
 | bun workspaces | ✅ Yes | Native workspace support |
 | Nx | ✅ Yes | Inherits from npm workspaces |
@@ -127,10 +128,10 @@ lerna run test-cross-env
 
 ## Key Insights
 
-1. **Consistent Behavior**: All major workspace tools add the root `node_modules/.bin` to PATH when running package scripts
-2. **Developer Experience**: This behavior provides a consistent developer experience across different tools
-3. **Dependency Sharing**: Root-level tools can be shared across all packages in the workspace
-4. **Best Practice**: Install common development tools (like linters, formatters, etc.) at the workspace root
+1. **Mixed Behavior**: Most workspace tools add the root `node_modules/.bin` to PATH, but yarn workspaces (v4+) has limitations
+2. **Developer Experience**: Different tools provide different developer experiences - yarn requires running commands from the root directory
+3. **Dependency Sharing**: Root-level tools can be shared across all packages in most workspace managers, with yarn being the exception
+4. **Best Practice**: When using yarn workspaces, run package scripts from the root directory using `yarn workspace <package> run <script>`
 
 ## Testing PATH Behavior
 
@@ -160,8 +161,10 @@ cd pnpm-example
 pnpm install
 pnpm -r exec npm run test-cross-env
 
-# For yarn example
+# For yarn example (must run from root directory)
 cd yarn-example
 yarn install
-yarn workspaces run test-cross-env
+yarn workspace @workspace/app-a run test-cross-env  # Works from root
+cd packages/app-a
+yarn run test-cross-env  # Fails - tools not in PATH
 ```
