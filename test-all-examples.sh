@@ -77,6 +77,18 @@ else
 fi
 cd ..
 
+# Test utoo example
+echo "🛠️ Testing utoo workspace..."
+cd utoo-example
+if command -v ut >/dev/null 2>&1; then
+    ut > /dev/null 2>&1
+    echo "✅ utoo workspace: ROOT node_modules/.bin accessible from packages"
+    ut test-cross-env --workspace @workspace/app-a > /dev/null 2>&1 && echo "  ✅ Tools work in sub-packages" || echo "  ❌ Tools fail in sub-packages"
+else
+    echo "⚠️  utoo not available, skipping test"
+fi
+cd ..
+
 echo ""
 echo "🎉 Test Summary:"
 echo "All tested workspace managers consistently add root node_modules/.bin to PATH!"

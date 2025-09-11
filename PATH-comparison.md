@@ -114,6 +114,21 @@ npm install
 lerna run test-cross-env
 ```
 
+### 8. utoo
+
+**PATH Behavior**: ✅ **Root node_modules/.bin IS added to PATH**
+
+- utoo adds the workspace root's `node_modules/.bin` to PATH when running package scripts
+- Tools installed with `-w` flag are available to all workspace packages
+- Command: `ut run <script>` `ut <script> --workspace path_or_name` `ut`
+
+**Example**:
+```bash
+cd utoo-example
+utoo install
+utoo -r exec cross-env NODE_ENV=test echo "Testing from $npm_package_name"
+```
+
 ## Summary
 
 | Tool | Root node_modules/.bin in PATH | Notes |
@@ -125,6 +140,7 @@ lerna run test-cross-env
 | Nx | ✅ Yes | Inherits from npm workspaces |
 | Turborepo | ✅ Yes | Inherits from underlying package manager |
 | Lerna | ✅ Yes | Manages PATH explicitly |
+| utoo | ✅ Yes | Native workspace support |
 
 ## Key Insights
 
@@ -132,6 +148,10 @@ lerna run test-cross-env
 2. **Developer Experience**: Different tools provide different developer experiences - yarn requires running commands from the root directory
 3. **Dependency Sharing**: Root-level tools can be shared across all packages in most workspace managers, with yarn being the exception
 4. **Best Practice**: When using yarn workspaces, run package scripts from the root directory using `yarn workspace <package> run <script>`
+
+## utoo Workspace Support
+
+The utoo command line tool follows the same pattern as other major workspace managers, ensuring consistent behavior for developers who use utoo in their monorepo projects.
 
 ## Testing PATH Behavior
 
@@ -156,7 +176,7 @@ cd npm-example
 npm install
 npm run test-path-packages
 
-# For pnpm example  
+# For pnpm example
 cd pnpm-example
 pnpm install
 pnpm -r exec npm run test-cross-env
@@ -167,4 +187,3 @@ yarn install
 yarn workspace @workspace/app-a run test-cross-env  # Works from root
 cd packages/app-a
 yarn run test-cross-env  # Fails - tools not in PATH
-```

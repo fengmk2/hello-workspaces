@@ -1,0 +1,11 @@
+{
+  "name": "@workspace/app-b",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check-path": "echo \"Package B PATH: $PATH\"",
+    "check-root-bin": "ls -la ../../node_modules/.bin || echo \"Cannot access root node_modules/.bin\"",
+    "test-cross-env": "cross-env NODE_ENV=test echo \"cross-env works in package B\"",
+    "test-path-content": "echo $PATH | grep -o '[^:]*node_modules/.bin[^:]*' || echo \"No node_modules/.bin in PATH\""
+  }
+}
