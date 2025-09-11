@@ -36,6 +36,13 @@ npm install  # or yarn install, pnpm install, bun install
 npm run test-path-packages  # or equivalent command for each tool
 ```
 
+### Test All Examples
+
+Run the test script to validate PATH behavior across all available workspace managers:
+```bash
+./test-all-examples.sh
+```
+
 ## Key Finding
 
 **All major workspace tools consistently add the root `node_modules/.bin` to PATH when running package scripts**, providing a unified developer experience for tool sharing across workspace packages.
