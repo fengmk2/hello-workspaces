@@ -83,7 +83,13 @@ cd utoo-example
 if command -v ut >/dev/null 2>&1; then
     ut > /dev/null 2>&1
     echo "✅ utoo workspace: ROOT node_modules/.bin accessible from packages"
+    ut run test-path-packages > /dev/null 2>&1 && echo "  ✅ Tools work in workspace root" || echo "  ❌ Tools fail in workspace root"
+    ut run check-path-packages
     ut test-cross-env --workspace @workspace/app-a > /dev/null 2>&1 && echo "  ✅ Tools work in sub-packages" || echo "  ❌ Tools fail in sub-packages"
+    cd packages/app-a
+    ut run test-cross-env > /dev/null 2>&1 && echo "  ✅ Tools work in sub-packages" || echo "  ❌ Tools fail in sub-packages"
+    ut run check-path
+    cd ../..
 else
     echo "⚠️  utoo not available, skipping test"
 fi
