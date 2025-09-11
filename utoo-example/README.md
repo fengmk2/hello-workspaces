@@ -10,7 +10,7 @@ This example demonstrates how utoo handles PATH environment variable in workspac
 ## Testing PATH Behavior
 
 ```bash
-# Install dependencies (if utoo has install command)
+# Install dependencies
 utoo install
 
 # Test PATH handling
