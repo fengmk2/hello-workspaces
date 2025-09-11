@@ -119,7 +119,7 @@ lerna run test-cross-env
 
 - utoo adds the workspace root's `node_modules/.bin` to PATH when running package scripts
 - Tools installed with `-w` flag are available to all workspace packages
-- Command: `utoo -r exec <command>` or `utoo --filter <package> run <script>`
+- Command: `ut run <script>` `ut <script> --workspace path_or_name` `ut`
 
 **Example**:
 ```bash
@@ -175,7 +175,7 @@ cd npm-example
 npm install
 npm run test-path-packages
 
-# For pnpm example  
+# For pnpm example
 cd pnpm-example
 pnpm install
 pnpm -r exec npm run test-cross-env
